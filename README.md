@@ -39,7 +39,13 @@
 
 4. 在对话输入框工具栏点击「会话时段总结」，选一个会话并按界面提示确认读取授权。配置修改由 DSH 热重载插件。
 
-也可以在「添加插件」中输入本仓库在本机的绝对目录进行本地安装，或使用 GitHub 生成的 tarball 地址。
+没有 Git 时，可以在同一个「添加插件」输入框中改用 GitHub 的源码压缩包地址，不需要 Git：
+
+```text
+https://github.com/Quadmension4/dsh-moect-group-digest/archive/refs/heads/main.tar.gz
+```
+
+也可以输入本仓库在本机的绝对目录进行本地安装。当前未发布到 npm，直接输入裸包名 `dsh-moect-group-digest` 不会从注册表找到它。
 
 ## 怎么用
 
