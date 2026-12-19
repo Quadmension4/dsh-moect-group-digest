@@ -1,0 +1,4 @@
+- insert:
+    - id: moect-group-digest
+      name: dsh-moect-group-digest
+      config: {}

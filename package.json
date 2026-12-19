@@ -1,0 +1,68 @@
+{
+  "name": "dsh-moect-group-digest",
+  "version": "0.4.0",
+  "description": "Conversation time-range digest for DSH: pick any Moect conversation plus a full date and minute-precision Beijing-time range, grants read access only to that conversation, and summarizes exactly that period with the current agent.",
+  "license": "MIT",
+  "author": "dsh-moect-group-digest contributors",
+  "homepage": "https://github.com/Quadmension4/dsh-moect-group-digest#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Quadmension4/dsh-moect-group-digest.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Quadmension4/dsh-moect-group-digest/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "moect",
+    "wechat",
+    "weixin",
+    "chat-summary",
+    "group-chat"
+  ],
+  "os": [
+    "win32"
+  ],
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/moect-sync.js && node --check lib/moect-mcp.js && node --check lib/access-scope.js && node --check lib/time-range.js",
+    "test": "node --test tests/access-scope.test.js tests/client-scope.test.js tests/moect-mcp.test.js tests/host.test.js tests/time-range.test.js tests/wechat-login.test.js"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  }
+}
