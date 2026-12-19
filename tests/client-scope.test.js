@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 // is not in its lexical scope. Clicking used to throw "ctx is not defined"
 // right before the command was sent to the Host.
 test('DigestButton uses the command bridge injected from apply, never a free ctx variable', () => {
-  const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
+  // Git for Windows may check the source out with CRLF; normalize before
+  // finding the component boundary so the regression works on every runner.
+  const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8').replace(/\r\n?/g, '\n');
   const start = source.indexOf('function DigestButton(');
   const end = source.indexOf('\n    return {\n      inject:', start);
   assert.ok(start > 0 && end > start, 'DigestButton component boundaries');
